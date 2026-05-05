@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perpustakaan Digital</title>
+
+<!-- FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+
+    font-family: 'Poppins', sans-serif;
+
+    min-height: 100vh;
+
+    padding: 40px 20px;
+
+    color: #333;
+
+    background-image:
+    linear-gradient(
+        rgba(0,0,0,0.45),
+        rgba(0,0,0,0.45)
+    ),
+
+    url('https://images.unsplash.com/photo-1507842217343-583bb7270b66');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* =========================
+   JUDUL
+========================= */
+
+h1{
+
+    text-align: center;
+
+    color: rgb(241, 195, 195);
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+
+    text-shadow: 0 5px 15px rgba(0,0,0,0.4);
+
+    animation: fadeDown 1s ease;
+}
+
+.deskripsi{
+
+    text-align: center;
+
+    color: #f38383;
+
+    margin-bottom: 35px;
+
+    animation: fadeDown 1.3s ease;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.wadah-search{
+
+    max-width: 1000px;
+
+    margin: auto auto 25px auto;
+
+    display: flex;
+
+    gap: 12px;
+
+    animation: fadeUp 1.5s ease;
+}
+
+.input-search{
+
+    flex: 1;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    font-size: 15px;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.input-search:focus{
+
+    outline: none;
+}
+
+.tombol-search{
+
+    padding: 15px 24px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: #bbd5af;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.tombol-search:hover{
+
+    transform: translateY(-3px);
+
+    background: #bce4a9;
+}
+
+/* =========================
+   TABEL
+========================= */
+
+.wadah-tabel{
+
+    max-width: 1000px;
+
+    margin: auto;
+
+    overflow-x: auto;
+
+    border-radius: 25px;
+
+    background: rgb(252, 252, 252);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+
+    animation: fadeUp 1.7s ease;
+}
+
+table{
+
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+th{
+
+    background: #74967e;
+
+    color: rgb(255, 255, 255);
+
+    padding: 18px;
+
+    text-align: left;
+}
+
+td{
+
+    padding: 16px;
+
+    border-bottom: 1px solid #eee;
+}
+
+tr{
+
+    transition: 0.3s;
+}
+
+tr:hover{
+
+    background: #f5f5f5;
+
+    transform: scale(1.01);
+}
+
+/* =========================
+   INFO BUKU
+========================= */
+
+.info-buku{
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+.cover-buku{
+
+    width: 65px;
+
+    height: 90px;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+
+    transition: 0.4s;
+}
+
+.cover-buku:hover{
+
+    transform: scale(1.08);
+
+    box-shadow: 0 12px 22px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   TOMBOL TAMBAH
+========================= */
+
+.wadah-tombol{
+
+    text-align: center;
+
+    margin-top: 30px;
+}
+
+.tombol-utama{
+
+    display: inline-block;
+
+    text-decoration: none;
+
+    padding: 15px 30px;
+
+    border-radius: 18px;
+
+    background: #dce7d7;
+
+    color: #333;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.tombol-utama:hover{
+
+    transform: translateY(-4px);
+
+    background: #cfe0c7;
+}
+
+/* =========================
+   ANIMASI
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown{
+
+    from{
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media screen and (max-width: 600px){
+
+    body{
+        padding: 20px 10px;
+    }
+
+    h1{
+        font-size: 28px;
+    }
+
+    .wadah-search{
+        flex-direction: column;
+    }
+
+    .tombol-search{
+        width: 100%;
+    }
+
+    th, td{
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .cover-buku{
+        width: 50px;
+        height: 75px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Perpustakaan Digital</h1>
+
+<p class="deskripsi">
+Katalog buku digital modern dan aesthetic 📚
+</p>
+
+<!-- SEARCH -->
+<div class="wadah-search">
+
+    <input 
+    type="text"
+    id="inputPencarian"
+    class="input-search"
+    placeholder="Cari judul buku...">
+
+    <button class="tombol-search">
+        Cari
+    </button>
+
+</div>
+
+<!-- TABEL -->
+<div class="wadah-tabel">
+
+<table id="tabelKatalog">
+
+<tr>
+    <th>No.</th>
+    <th>Judul Buku</th>
+    <th>Penulis</th>
+    <th>Tahun</th>
+    <th>Kategori</th>
+</tr>
+
+<!-- BUKU 1 -->
+<tr>
+
+    <td>1</td>
+
+    <td>
+
+        <div class="info-buku">
+
+            <img 
+            src="https://cdn.gramedia.com/uploads/products/95ob5m98ur.jpg"
+            class="cover-buku">
+
+            <span>Seporsi Mie Ayam Sebelum Mati</span>
+
+        </div>
+
+    </td>
+
+    <td>Brian Khrisna</td>
+    <td>2025</td>
+    <td>Novel Indonesia</td>
+
+</tr>
+
+<!-- BUKU 2 -->
+<tr>
+
+    <td>2</td>
+
+    <td>
+
+        <div class="info-buku">
+
+            <img 
+            src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1646231091i/60536286.jpg"
+            class="cover-buku">
+
+            <span>Azzamine</span>
+
+        </div>
+
+    </td>
+
+    <td>Sophie Aulia</td>
+    <td>2023</td>
+    <td>Novel Indonesia</td>
+
+</tr>
+
+<!-- BUKU 3 -->
+<tr>
+
+    <td>3</td>
+
+    <td>
+
+        <div class="info-buku">
+
+            <img 
+            src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1646470594i/60129536.jpg"
+            class="cover-buku">
+
+            <span>Home Sweet Loan</span>
+
+        </div>
+
+    </td>
+
+    <td>Almira Bastari</td>
+    <td>2022</td>
+    <td>Novel Indonesia</td>
+
+</tr>
+
+</table>
+</div>
+
+<!-- BUTTON -->
+<div class="wadah-tombol">
+
+<a href="#" class="tombol-utama">
++ Tambah Koleksi
+</a>
+
+</div>
+
+<!-- SCRIPT SEARCH -->
+<script>
+
+const inputPencarian =
+document.getElementById("inputPencarian");
+
+inputPencarian.addEventListener("keyup", function(){
+
+    const kataKunci =
+    inputPencarian.value.toLowerCase();
+
+    const tabel =
+    document.getElementById("tabelKatalog");
+
+    const baris =
+    tabel.getElementsByTagName("tr");
+
+    for(let i = 1; i < baris.length; i++){
+
+        const kolomJudul =
+        baris[i].getElementsByTagName("td")[1];
+
+        if(kolomJudul){
+
+            const teksJudul =
+            kolomJudul.innerText.toLowerCase();
+
+            if(teksJudul.indexOf(kataKunci) > -1){
+
+                baris[i].style.display = "";
+
+            }else{
+
+                baris[i].style.display = "none";
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
